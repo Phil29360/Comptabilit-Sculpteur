@@ -12,14 +12,19 @@ df = charger("previsions").copy()
 if df.empty:
     df = pd.DataFrame(columns=COLONNES_PREVISIONS)
 if "type" not in df.columns:
-    df["type"] = "Recette"
+    df["type"] = "Dépense"
 
 edited = st.data_editor(
     df,
     column_config={
         "date": st.column_config.DateColumn("Date", format="DD/MM/YYYY"),
         "description": st.column_config.TextColumn("Description", width="large"),
-        "type": st.column_config.SelectboxColumn("Type", options=["Recette", "Dépense"], width="small"),
+        "type": st.column_config.SelectboxColumn(
+            "Type",
+            options=["Recette", "Dépense"],
+            default="Dépense",
+            width="small",
+        ),
         "montant_ttc": st.column_config.NumberColumn("Montant TTC", format="%.2f €"),
         "taux_tva": st.column_config.NumberColumn("Taux TVA (%)", format="%.1f"),
         "montant_ht": st.column_config.NumberColumn("Montant HT", format="%.2f €"),
@@ -46,8 +51,8 @@ c3.metric("Prévisions bénéfice", euro(prev_rec - prev_dep))
 if st.button("💾 Enregistrer", type="primary"):
     out = recalculer_tva(nettoyer_lignes(edited)).sort_values("date")
     if "type" not in out.columns:
-        out["type"] = "Recette"
-    out["type"] = out["type"].fillna("Recette").where(out["type"].isin(["Recette", "Dépense"]), "Recette")
+        out["type"] = "Dépense"
+    out["type"] = out["type"].fillna("Dépense").where(out["type"].isin(["Recette", "Dépense"]), "Dépense")
     enregistrer("previsions", out)
     st.success("Prévisions enregistrées.")
     st.rerun()

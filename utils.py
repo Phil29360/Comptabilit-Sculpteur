@@ -49,6 +49,30 @@ def ecrire_parametres(params):
         json.dump(params, f, ensure_ascii=False, indent=2)
 
 
+RENAME_COLONNES = {
+    "description": "description",
+    "libelle": "description",
+    "libellé": "description",
+    "montant": "montant_ttc",
+    "montant ttc": "montant_ttc",
+    "montant_ttc": "montant_ttc",
+    "type": "type",
+    "annee": "année",
+    "an": "année",
+    "categorie": "catégorie",
+}
+
+
+def normaliser_colonnes(df):
+    df.columns = [str(col).strip().lstrip("\ufeff") for col in df.columns]
+    renommage = {}
+    for col in df.columns:
+        cible = RENAME_COLONNES.get(col.lower().strip())
+        if cible and cible not in df.columns:
+            renommage[col] = cible
+    return df.rename(columns=renommage)
+
+
 def trouver_fichier(nom):
     fichier = chemin(nom)
     if os.path.exists(fichier):
@@ -77,7 +101,23 @@ def charger(nom):
         df = pd.read_csv(fichier, sep=None, engine="python", encoding="utf-8-sig")
     except UnicodeDecodeError:
         df = pd.read_csv(fichier, sep=None, engine="python", encoding="latin-1")
-    df.columns = [str(col).strip().lstrip("\ufeff") for col in df.columns]
+    df = normaliser_colonnes(df)
+
+    if nom == "previsions":
+        if "type" not in df.columns:
+            df["type"] = "Dépense"
+        else:
+            type_normalise = df["type"].astype(str).str.strip().str.capitalize()
+            df["type"] = type_normalise.where(
+                type_normalise.isin(["Recette", "Dépense"]), "Dépense"
+            )
+        if ("date" not in df.columns or df["date"].isna().all()) and "année" in df.columns:
+            annees = pd.to_numeric(df["année"], errors="coerce").astype("Int64")
+            df["date"] = pd.to_datetime(annees.astype(str) + "-01-01", errors="coerce")
+        if "montant_ttc" in df.columns and "montant_ht" not in df.columns:
+            df["montant_ht"] = df["montant_ttc"]
+            df["montant_tva"] = 0.0
+            df["taux_tva"] = 0.0
 
     if "date" in df.columns:
         dates = pd.to_datetime(df["date"], errors="coerce")
@@ -98,9 +138,6 @@ def charger(nom):
 
     if "description" in df.columns:
         df["description"] = df["description"].astype(str).str.strip()
-
-    if nom == "previsions" and "type" not in df.columns:
-        df["type"] = "Recette"
 
     return df
 
