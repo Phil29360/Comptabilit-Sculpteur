@@ -4,10 +4,11 @@ import pandas as pd
 import streamlit as st
 from pandas import ExcelWriter
 
-from utils import appliquer_theme, bilan_annuel, charger, csv_fr
+from utils import afficher_logo, appliquer_theme, bilan_annuel, charger, csv_fr
 
 st.set_page_config(page_title="Export", page_icon="📤", layout="wide")
 appliquer_theme()
+afficher_logo()
 
 st.title("📤 Export")
 

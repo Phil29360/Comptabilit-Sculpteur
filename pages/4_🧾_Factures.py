@@ -1,12 +1,16 @@
+import base64
 import datetime
+import os
+import re
 
 import pandas as pd
 import streamlit as st
 
-from utils import appliquer_theme, charger, enregistrer, euro, lire_parametres
+from utils import afficher_logo, appliquer_theme, charger, enregistrer, euro, lire_parametres
 
 st.set_page_config(page_title="Factures", page_icon="🧾", layout="wide")
 appliquer_theme()
+afficher_logo()
 
 st.title("🧾 Factures")
 
@@ -86,3 +90,123 @@ st.dataframe(
 
 total = float(factures["montant_ttc"].fillna(0.0).sum())
 st.markdown(f"**Total facturé TTC : {euro(total)}**")
+
+st.markdown("---")
+st.subheader("🖨️ Aperçu imprimable")
+
+
+def logo_base64():
+    if os.path.exists("logo.png"):
+        with open("logo.png", "rb") as f:
+            return base64.b64encode(f.read()).decode("ascii")
+    return None
+
+
+def bloc_vendeur(infos):
+    nom = infos.get("nom") or "Philip Hanquet"
+    lignes = [nom]
+    if infos.get("activite"):
+        lignes.append(infos["activite"])
+    if infos.get("adresse"):
+        lignes.extend(infos["adresse"].splitlines())
+    if infos.get("siret"):
+        lignes.append(f"SIRET : {infos['siret']}")
+    if infos.get("email"):
+        lignes.append(infos["email"])
+    if infos.get("telephone"):
+        lignes.append(infos["telephone"])
+    return "<br/>".join(lignes)
+
+
+def facture_html(ligne, infos):
+    description = str(ligne["description"])
+    correspondance = re.search(r"Facture n°\s*(\S+)", description)
+    numero = correspondance.group(1) if correspondance else ""
+    reste = re.sub(r"Facture n°\s*\S+\s*", "", description).strip()
+    if " — " in reste:
+        client, objet = reste.split(" — ", 1)
+    else:
+        client, objet = reste, ""
+
+    date_fr = pd.to_datetime(ligne["date"]).strftime("%d/%m/%Y")
+    ttc = float(ligne["montant_ttc"])
+    taux = float(ligne["taux_tva"])
+    ht = float(ligne["montant_ht"])
+    tva = float(ligne["montant_tva"])
+
+    logo = logo_base64()
+    logo_html = (
+        f'<img src="data:image/png;base64,{logo}" alt="logo" style="max-width:280px; max-height:140px;"/>'
+        if logo
+        else ""
+    )
+
+    style_cellule = "text-align:right; padding:8px 12px;"
+    lignes_totaux = ""
+    if taux > 0:
+        lignes_totaux = (
+            f"<tr><td></td><td style=\"{style_cellule}\">Total HT</td><td style=\"{style_cellule}\">{ht:.2f} €</td></tr>"
+            f"<tr><td></td><td style=\"{style_cellule}\">TVA ({taux:.1f} %)</td><td style=\"{style_cellule}\">{tva:.2f} €</td></tr>"
+        )
+    lignes_totaux += (
+        f"<tr style=\"font-weight:700; border-top:2px solid #1c2433;\"><td></td>"
+        f"<td style=\"{style_cellule}\">Total TTC</td><td style=\"{style_cellule}\">{ttc:.2f} €</td></tr>"
+    )
+
+    return f"""
+    <div style="font-family:'Segoe UI',Arial,sans-serif; color:#1c2433; background:#ffffff;
+                border:1px solid #d7dde8; border-radius:12px; padding:32px 40px; max-width:800px;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+        <div>{logo_html}</div>
+        <div style="text-align:right;">
+          <div style="font-size:26px; font-weight:700; letter-spacing:2px;">FACTURE</div>
+          <div style="color:#5a6b85;">n° {numero}</div>
+          <div style="color:#5a6b85;">Date : {date_fr}</div>
+        </div>
+      </div>
+      <div style="display:flex; justify-content:space-between; margin-top:28px; font-size:14px;">
+        <div>
+          <div style="font-weight:700; margin-bottom:6px;">Émetteur</div>
+          <div style="line-height:1.5;">{bloc_vendeur(infos)}</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-weight:700; margin-bottom:6px;">Client</div>
+          <div style="line-height:1.5;">{client or '—'}</div>
+        </div>
+      </div>
+      <table style="width:100%; border-collapse:collapse; margin-top:28px; font-size:14px;">
+        <tr style="background:#eef2f8;">
+          <th style="text-align:left; padding:10px 12px;">Prestation</th>
+          <th style="text-align:right; padding:10px 12px; width:180px;">Montant</th>
+        </tr>
+        <tr>
+          <td style="padding:12px; border-bottom:1px solid #e5eaf2;">{objet or 'Prestation sculpteur'}</td>
+          <td style="padding:12px; border-bottom:1px solid #e5eaf2; text-align:right;">{ht:.2f} €</td>
+        </tr>
+        {lignes_totaux}
+      </table>
+      <div style="margin-top:24px; font-size:12px; color:#5a6b85;">
+        Merci de votre confiance. Paiement par virement ou chèque.
+      </div>
+    </div>
+    """
+
+
+choix = st.selectbox(
+    "Facture à afficher",
+    factures["description"].tolist(),
+    index=len(factures) - 1,
+)
+ligne_choisie = factures[factures["description"] == choix].iloc[0]
+apercu = facture_html(ligne_choisie, params)
+st.markdown(apercu, unsafe_allow_html=True)
+
+correspondance = re.search(r"Facture n°\s*(\S+)", str(ligne_choisie["description"]))
+numero_fichier = correspondance.group(1) if correspondance else "facture"
+st.download_button(
+    label="⬇️ Télécharger la facture (HTML imprimable)",
+    data=apercu,
+    file_name=f"facture_{numero_fichier}.html",
+    mime="text/html",
+)
+st.caption("💡 Ouvrez le fichier téléchargé dans votre navigateur, puis Ctrl+P pour l'imprimer ou l'enregistrer en PDF.")

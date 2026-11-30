@@ -3,10 +3,11 @@ import os
 import pandas as pd
 import streamlit as st
 
-from utils import COLONNES, appliquer_theme, charger, enregistrer, euro, fichiers_presents, nettoyer_lignes, recalculer_tva
+from utils import afficher_logo, COLONNES, appliquer_theme, charger, enregistrer, euro, fichiers_presents, nettoyer_lignes, recalculer_tva
 
 st.set_page_config(page_title="Recettes", page_icon="💵", layout="wide")
 appliquer_theme()
+afficher_logo()
 
 st.title("💵 Recettes")
 

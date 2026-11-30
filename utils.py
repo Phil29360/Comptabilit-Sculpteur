@@ -1,9 +1,11 @@
 import csv
+import io
 import json
 import os
 
 import pandas as pd
 import streamlit as st
+from PIL import Image, ImageOps
 
 DATA_DIR = "data"
 FICHIER_PARAMS = os.path.join(DATA_DIR, "parametres.json")
@@ -218,6 +220,26 @@ def bilan_annuel():
 
 def theme_sombre():
     return st.session_state.get("theme", "Sombre") == "Sombre"
+
+
+@st.cache_data(show_spinner=False)
+def _logo_bytes(sombre):
+    if not os.path.exists("logo.png"):
+        return None
+    image = Image.open("logo.png").convert("RGBA")
+    if sombre and image.getextrema()[3][0] > 0:
+        rouge, vert, bleu, alpha = image.split()
+        inverse = ImageOps.invert(Image.merge("RGB", (rouge, vert, bleu)))
+        image = Image.merge("RGBA", (*inverse.split(), alpha))
+    buffer = io.BytesIO()
+    image.save(buffer, format="PNG")
+    return buffer.getvalue()
+
+
+def afficher_logo():
+    logo = _logo_bytes(theme_sombre())
+    if logo:
+        st.sidebar.image(logo, use_container_width=True)
 
 
 def appliquer_theme():

@@ -1,10 +1,8 @@
-import os
-
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-from utils import appliquer_theme, bilan_annuel, charger, euro, fichiers_presents, theme_sombre
+from utils import afficher_logo, appliquer_theme, bilan_annuel, charger, euro, fichiers_presents, theme_sombre
 
 st.set_page_config(
     page_title="Comptabilité Sculpteur",
@@ -13,11 +11,7 @@ st.set_page_config(
 )
 
 appliquer_theme()
-
-if os.path.exists("logo.png"):
-    from PIL import Image
-
-    st.sidebar.image(Image.open("logo.png"), use_container_width=True)
+afficher_logo()
 
 st.sidebar.radio("Thème", ["Sombre", "Clair"], key="theme", horizontal=True)
 st.sidebar.caption("Philip Hanquet — Sculpteur")

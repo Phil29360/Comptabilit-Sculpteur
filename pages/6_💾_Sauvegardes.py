@@ -6,10 +6,11 @@ from datetime import date
 import pandas as pd
 import streamlit as st
 
-from utils import appliquer_theme, chemin, enregistrer, lire_parametres
+from utils import afficher_logo, appliquer_theme, chemin, enregistrer, lire_parametres
 
 st.set_page_config(page_title="Sauvegardes", page_icon="💾", layout="wide")
 appliquer_theme()
+afficher_logo()
 
 st.title("💾 Sauvegardes")
 

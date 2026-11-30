@@ -1,10 +1,11 @@
 import pandas as pd
 import streamlit as st
 
-from utils import COLONNES_PREVISIONS, appliquer_theme, charger, enregistrer, euro, nettoyer_lignes, recalculer_tva
+from utils import afficher_logo, COLONNES_PREVISIONS, appliquer_theme, charger, enregistrer, euro, nettoyer_lignes, recalculer_tva
 
 st.set_page_config(page_title="Prévisions", page_icon="🔮", layout="wide")
 appliquer_theme()
+afficher_logo()
 
 st.title("🔮 Prévisions")
 

@@ -1,9 +1,10 @@
 import streamlit as st
 
-from utils import appliquer_theme, charger, ecrire_parametres, enregistrer, lire_parametres
+from utils import afficher_logo, appliquer_theme, charger, ecrire_parametres, enregistrer, lire_parametres
 
 st.set_page_config(page_title="Paramètres", page_icon="⚙️", layout="wide")
 appliquer_theme()
+afficher_logo()
 
 st.title("⚙️ Paramètres")
 
@@ -28,6 +29,32 @@ if st.button("💾 Enregistrer les paramètres"):
         }
     )
     st.success("Paramètres enregistrés.")
+
+st.markdown("---")
+st.subheader("🧾 Informations de facturation")
+st.caption("Ces informations apparaissent sur tes factures, à côté du logo.")
+
+with st.form("infos_facturation", border=True):
+    nom = st.text_input("Nom / raison sociale", value=str(params.get("nom", "")))
+    activite = st.text_input("Activité", value=str(params.get("activite", "Sculpteur")))
+    adresse = st.text_area("Adresse", value=str(params.get("adresse", "")))
+    siret = st.text_input("SIRET", value=str(params.get("siret", "")))
+    email = st.text_input("Email", value=str(params.get("email", "")))
+    telephone = st.text_input("Téléphone", value=str(params.get("telephone", "")))
+    if st.form_submit_button("💾 Enregistrer les informations"):
+        p = lire_parametres()
+        p.update(
+            {
+                "nom": nom.strip(),
+                "activite": activite.strip(),
+                "adresse": adresse.strip(),
+                "siret": siret.strip(),
+                "email": email.strip(),
+                "telephone": telephone.strip(),
+            }
+        )
+        ecrire_parametres(p)
+        st.success("Informations de facturation enregistrées.")
 
 st.markdown("---")
 st.subheader("🧹 Maintenance — doublons")
