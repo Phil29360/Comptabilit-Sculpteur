@@ -22,6 +22,16 @@ def chemin(nom):
     return os.path.join(DATA_DIR, f"{nom}.csv")
 
 
+def fichiers_presents():
+    dossiers = [d for d in (DATA_DIR, ".") if os.path.isdir(d)]
+    return sorted(
+        (d, f)
+        for d in dossiers
+        for f in os.listdir(d)
+        if f.lower().endswith(".csv") or f.lower().endswith(".json")
+    )
+
+
 def lire_parametres():
     params = {"assujetti_tva": False, "taux_tva_defaut": 0.0}
     if os.path.exists(FICHIER_PARAMS):
@@ -39,14 +49,34 @@ def ecrire_parametres(params):
         json.dump(params, f, ensure_ascii=False, indent=2)
 
 
-@st.cache_data(show_spinner=False)
-def charger(nom):
+def trouver_fichier(nom):
     fichier = chemin(nom)
+    if os.path.exists(fichier):
+        return fichier
+    for dossier in (DATA_DIR, "."):
+        if not os.path.isdir(dossier):
+            continue
+        candidats = sorted(
+            f
+            for f in os.listdir(dossier)
+            if f.lower().endswith(".csv") and nom in f.lower()
+        )
+        if candidats:
+            return os.path.join(dossier, candidats[-1])
+    return fichier
+
+
+@st.cache_data(show_spinner=False, ttl=2)
+def charger(nom):
+    fichier = trouver_fichier(nom)
     colonnes = COLONNES_PREVISIONS if nom == "previsions" else COLONNES
     if not os.path.exists(fichier):
         return pd.DataFrame(columns=colonnes)
 
-    df = pd.read_csv(fichier, sep=None, engine="python", encoding="utf-8-sig")
+    try:
+        df = pd.read_csv(fichier, sep=None, engine="python", encoding="utf-8-sig")
+    except UnicodeDecodeError:
+        df = pd.read_csv(fichier, sep=None, engine="python", encoding="latin-1")
     df.columns = [str(col).strip().lstrip("\ufeff") for col in df.columns]
 
     if "date" in df.columns:

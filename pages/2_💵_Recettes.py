@@ -1,7 +1,9 @@
+import os
+
 import pandas as pd
 import streamlit as st
 
-from utils import COLONNES, appliquer_theme, charger, enregistrer, euro, nettoyer_lignes, recalculer_tva
+from utils import COLONNES, appliquer_theme, charger, enregistrer, euro, fichiers_presents, nettoyer_lignes, recalculer_tva
 
 st.set_page_config(page_title="Recettes", page_icon="💵", layout="wide")
 appliquer_theme()
@@ -10,6 +12,12 @@ st.title("💵 Recettes")
 
 df = charger("recettes").copy()
 if df.empty:
+    if not os.path.exists("data/recettes.csv"):
+        presents = ", ".join(f"`{d}/{f}`" for d, f in fichiers_presents()) or "aucun"
+        st.warning(
+            "Aucune recette trouvée. Placez votre fichier sous le nom **data/recettes.csv** "
+            f"(fichiers actuellement détectés : {presents})."
+        )
     df = pd.DataFrame(columns=COLONNES)
 
 edited = st.data_editor(

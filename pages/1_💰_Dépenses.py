@@ -1,7 +1,9 @@
+import os
+
 import pandas as pd
 import streamlit as st
 
-from utils import COLONNES, appliquer_theme, charger, enregistrer, euro, nettoyer_lignes, recalculer_tva
+from utils import COLONNES, appliquer_theme, charger, enregistrer, euro, fichiers_presents, nettoyer_lignes, recalculer_tva
 
 st.set_page_config(page_title="Dépenses", page_icon="💰", layout="wide")
 appliquer_theme()
@@ -10,6 +12,12 @@ st.title("💰 Dépenses")
 
 df = charger("depenses").copy()
 if df.empty:
+    if not os.path.exists("data/depenses.csv"):
+        presents = ", ".join(f"`{d}/{f}`" for d, f in fichiers_presents()) or "aucun"
+        st.warning(
+            "Aucune dépense trouvée. Placez votre fichier sous le nom **data/depenses.csv** "
+            f"(fichiers actuellement détectés : {presents})."
+        )
     df = pd.DataFrame(columns=COLONNES)
 
 edited = st.data_editor(

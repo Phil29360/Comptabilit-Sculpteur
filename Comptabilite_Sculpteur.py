@@ -4,7 +4,7 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-from utils import appliquer_theme, bilan_annuel, charger, euro, theme_sombre
+from utils import appliquer_theme, bilan_annuel, charger, euro, fichiers_presents, theme_sombre
 
 st.set_page_config(
     page_title="Comptabilité Sculpteur",
@@ -29,7 +29,18 @@ depenses = charger("depenses")
 bilan = bilan_annuel()
 
 if bilan.empty:
-    st.info("Aucune donnée. Commencez par ajouter des dépenses ou des recettes.")
+    st.warning(
+        "Aucune donnée trouvée. L'application lit les fichiers "
+        "**data/depenses.csv**, **data/recettes.csv** et **data/previsions.csv** "
+        "(ou tout fichier CSV du dossier contenant ces noms)."
+    )
+    presents = fichiers_presents()
+    if presents:
+        st.markdown("**Fichiers détectés :**")
+        for dossier, nom in presents:
+            st.markdown(f"- `{os.path.join(dossier, nom)}`")
+    else:
+        st.markdown("Aucun fichier CSV détecté dans le dossier `data/`.")
     st.stop()
 
 annees = ["Toutes"] + sorted(bilan["année"].astype(int).unique().tolist())
