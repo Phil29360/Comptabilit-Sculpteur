@@ -1,0 +1,56 @@
+﻿date;description;montant_ttc;taux_tva;montant_ht;montant_tva
+2022-01-17;Vente directe atelier — Julien Perrot;400,0;0,0;400,0;0,0
+2022-02-26;Vente galerie — Galerie Terre & Feu (Ancenis);413,78;0,0;413,78;0,0
+2022-04-15;Atelier initiation raku — Claire Lemoine;478,75;0,0;478,75;0,0
+2022-04-23;Atelier initiation raku — Nadine Roussel;373,76;20,0;311,47;62,29
+2022-05-15;Marché des créateurs (Châteaubriant);117,31;0,0;117,31;0,0
+2022-07-15;Location d'œuvre — Hôtel Kéranna;151,94;0,0;151,94;0,0
+2022-09-01;Marché des créateurs (Saint-Nazaire);352,08;0,0;352,08;0,0
+2022-10-22;Vente directe atelier — Nadine Roussel;180,91;0,0;180,91;0,0
+2022-11-16;Vente directe atelier — Collectif Céramique 44;368,13;20,0;306,78;61,35
+2022-12-04;Vente directe atelier — Martin Dubois;399,82;0,0;399,82;0,0
+2023-01-05;Exposition collective (Ancenis);228,38;0,0;228,38;0,0
+2023-01-11;Atelier initiation raku — Sophie Marchand;500,01;20,0;416,68;83,33
+2023-02-08;Vente directe atelier — Hôtel Kéranna;417,02;0,0;417,02;0,0
+2023-03-02;Vente galerie — Galerie Terre & Feu (Saint-Nazaire);135,16;0,0;135,16;0,0
+2023-04-12;Location d'œuvre — Galerie Arts Raku;135,74;0,0;135,74;0,0
+2023-05-02;Vente galerie — Galerie Arts Raku (Saint-Nazaire);124,12;0,0;124,12;0,0
+2023-05-25;Atelier initiation raku — MJC Centre social;597,07;20,0;497,56;99,51
+2023-06-26;Marché des créateurs (Nantes);232,32;0,0;232,32;0,0
+2023-07-02;Vente galerie — Galerie Arts Raku (Ancenis);107,22;0,0;107,22;0,0
+2023-08-01;Atelier initiation raku — Julien Perrot;332,76;20,0;277,3;55,46
+2023-08-03;Exposition collective (Vannes);265,24;20,0;221,03;44,21
+2023-08-10;Atelier initiation raku — Galerie Terre & Feu;554,28;20,0;461,9;92,38
+2023-09-21;Vente directe atelier — Galerie Arts Raku;205,26;0,0;205,26;0,0
+2023-12-05;Location d'œuvre — MJC Centre social;92,26;0,0;92,26;0,0
+2023-12-10;Location d'œuvre — Galerie Arts Raku;101,06;0,0;101,06;0,0
+2023-12-16;Vente galerie — Galerie Terre & Feu (Pornic);145,96;20,0;121,63;24,33
+2024-02-08;Marché des créateurs (Ancenis);115,54;20,0;96,28;19,26
+2024-04-13;Location d'œuvre — Claire Lemoine;123,01;0,0;123,01;0,0
+2024-06-04;Vente galerie — Galerie Arts Raku (Nantes);408,52;20,0;340,43;68,09
+2024-06-28;Location d'œuvre — Collectif Céramique 44;69,46;0,0;69,46;0,0
+2024-07-24;Commande sculpture sur mesure — Hôtel Kéranna;722,87;0,0;722,87;0,0
+2024-07-28;Exposition collective (Nantes);378,28;20,0;315,23;63,05
+2024-08-16;Vente galerie — Galerie Terre & Feu (Nantes);204,58;0,0;204,58;0,0
+2024-11-19;Location d'œuvre — Sophie Marchand;119,34;0,0;119,34;0,0
+2024-12-05;Vente directe atelier — Hôtel Kéranna;280,58;20,0;233,82;46,76
+2024-12-19;Marché des créateurs (Pornic);372,98;0,0;372,98;0,0
+2025-02-24;Location d'œuvre — Julien Perrot;63,11;0,0;63,11;0,0
+2025-04-06;Atelier initiation raku — Claire Lemoine;409,44;0,0;409,44;0,0
+2025-05-04;Marché des créateurs (Vannes);253,61;0,0;253,61;0,0
+2025-05-18;Location d'œuvre — Martin Dubois;55,72;0,0;55,72;0,0
+2025-05-27;Exposition collective (Vannes);89,76;0,0;89,76;0,0
+2025-06-06;Vente galerie — Galerie Terre & Feu (Pornic);151,37;0,0;151,37;0,0
+2025-08-18;Exposition collective (Saint-Nazaire);90,69;0,0;90,69;0,0
+2025-12-07;Marché des créateurs (Pornic);99,27;20,0;82,72;16,55
+2026-02-13;Vente galerie — Galerie Arts Raku (Ancenis);224,32;0,0;224,32;0,0
+2026-04-07;Atelier initiation raku — Martin Dubois;544,44;0,0;544,44;0,0
+2026-04-22;Commande sculpture sur mesure — Martin Dubois;994,16;0,0;994,16;0,0
+2026-04-27;Commande sculpture sur mesure — Galerie Terre & Feu;599,14;0,0;599,14;0,0
+2026-08-12;Marché des créateurs (Saint-Nazaire);202,5;0,0;202,5;0,0
+2026-08-26;Exposition collective (Rennes);408,14;0,0;408,14;0,0
+2026-09-15;Vente galerie — Galerie Terre & Feu (Ancenis);40,91;0,0;40,91;0,0
+2026-09-21;Commande sculpture sur mesure — MJC Centre social;524,17;20,0;436,81;87,36
+2026-10-23;Exposition collective (Rennes);354,77;0,0;354,77;0,0
+2026-11-20;Location d'œuvre — Claire Lemoine;135,92;0,0;135,92;0,0
+2026-12-18;Vente directe atelier — Nadine Roussel;55,05;0,0;55,05;0,0
