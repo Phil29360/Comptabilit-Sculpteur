@@ -60,9 +60,10 @@ if creee:
 
 st.subheader("Factures enregistrées")
 
-factures = recettes[
+factures_toutes = recettes[
     recettes["description"].astype(str).str.contains("Facture n°", na=False)
 ].copy()
+factures = factures_toutes.copy()
 
 if factures.empty:
     st.info("Aucune facture enregistrée pour le moment.")
@@ -210,3 +211,23 @@ st.download_button(
     mime="text/html",
 )
 st.caption("💡 Ouvrez le fichier téléchargé dans votre navigateur, puis Ctrl+P pour l'imprimer ou l'enregistrer en PDF.")
+
+st.markdown("---")
+st.subheader("🗑️ Supprimer une facture")
+
+with st.form("supprimer_facture", border=True):
+    choix_suppr = st.selectbox("Facture à supprimer", factures_toutes["description"].tolist())
+    supprimer = st.form_submit_button("🗑️ Supprimer cette facture")
+
+if supprimer:
+    a_jour = recettes[recettes["description"].astype(str) != choix_suppr]
+    enregistrer("recettes", a_jour)
+    st.success(f"Facture supprimée : {choix_suppr}")
+    st.rerun()
+
+st.caption(
+    "💡 Le numéro de la prochaine facture est recalculé automatiquement : "
+    "si tu supprimes toutes les factures, le compteur repart de n°0001. "
+    "Si tu supprimes une facture parmi d'autres, les numéros existants ne sont pas renumérotés — "
+    "tu peux ajuster un numéro en modifiant la description dans la page Recettes."
+)
