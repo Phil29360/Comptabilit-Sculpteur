@@ -1,6 +1,8 @@
 @echo off
+setlocal
+set "APPDIR=%~dp0"
+if "%APPDIR:~-1%"=="\" set "APPDIR=%APPDIR:~0,-1%"
 echo Creation du raccourci "Comptabilite Sculpteur" sur le bureau...
-powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0creer_raccourci.ps1" -Dossier "%~dp0"
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0creer_raccourci.ps1" -Dossier "%APPDIR%"
 echo.
-echo Termine. Un raccourci avec le logo est maintenant sur ton bureau.
 pause
